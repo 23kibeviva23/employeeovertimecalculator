@@ -1,32 +1,32 @@
-<?php
+<?php 
 include __DIR__ . "/session.php";
 include __DIR__ . "/functions.php";
 
-/* ADD EMPLOYEE */
+
 if (isset($_POST['add_employee'])) {
     if ($_POST['wage'] >= 10 && $_POST['regular_hours'] <= 60) {
         addEmployee($employees, $_POST['name'], $_POST['wage'], $_POST['regular_hours']);
     }
 }
 
-/* ADD OT */
+
 if (isset($_POST['add_overtime'])) {
     if ($_POST['hours'] >= 0 && $_POST['hours'] <= 20) {
         addOvertime($employees, $_POST['ot_name'], $_POST['hours']);
     }
 }
 
-/* DELETE OT */
+
 if (isset($_POST['delete_ot'])) {
     deleteLastOvertime($employees, $_POST['delete_name']);
 }
 
-/* RESET */
+
 if (isset($_POST['reset'])) {
     $_SESSION['employees'] = [];
 }
+//mmmmmmmmmmmmmmmmmmmm
 
-/* SEARCH */
 $search = $_GET['search'] ?? "";
 $data = $search ? filterEmployeesByName($employees, $search) : $employees;
 ?>
